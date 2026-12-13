@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fundación Nacional por el Turismo Social">
+  <meta name="theme-color" content="#0c4466">
+  <title>Fundación Nacional por el Turismo Social</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #0c4466;
+      --blue: #3c78d8;
+      --blue-dark: #28599e;
+      --sky: #eaf3fb;
+      --ink: #1c3445;
+      --muted: #587080;
+      --white: #fff;
+      --line: #d9e5ed;
+      --radius: 22px;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--white); line-height: 1.65; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #f5b942; outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .site-header { background: var(--white); border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--navy); text-decoration: none; font-weight: 700; line-height: 1.2; }
+    .brand-mark { width: 44px; height: 44px; display: grid; place-items: center; color: white; background: var(--blue); border-radius: 14px; }
+    .brand-mark svg { width: 26px; height: 26px; }
+    .brand-name { max-width: 290px; }
+    .nav { display: flex; align-items: center; gap: 26px; }
+    .nav a { color: var(--navy); text-decoration: none; font-size: .94rem; font-weight: 700; }
+    .nav a:hover { color: var(--blue); }
+
+    .hero { position: relative; overflow: hidden; color: white; background: linear-gradient(120deg, #0c4466 0%, #1c689b 58%, #3c78d8 100%); }
+    .hero::after { position: absolute; width: 460px; height: 460px; right: -120px; top: -190px; border: 1px solid rgb(255 255 255 / 18%); border-radius: 50%; box-shadow: 0 0 0 50px rgb(255 255 255 / 5%), 0 0 0 100px rgb(255 255 255 / 4%); content: ""; }
+    .hero-inner { position: relative; z-index: 1; min-height: 390px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: 70px; }
+    .eyebrow { margin: 0 0 14px; color: #c9e6ff; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(2.35rem, 6vw, 4.65rem); line-height: 1.08; letter-spacing: -.04em; }
+    .hero-copy { max-width: 580px; margin: 22px 0 30px; color: #e6f3ff; font-size: 1.12rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 20px; border: 0; border-radius: 999px; background: white; color: var(--navy); font-weight: 700; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgb(0 0 0 / 16%); }
+
+    section { scroll-margin-top: 24px; }
+    .section { padding-block: 76px; }
+    .section-soft { background: #f5f9fc; }
+    .section-heading { max-width: 700px; margin-bottom: 32px; }
+    .section-heading .eyebrow { color: var(--blue-dark); }
+    h2 { margin: 0; color: var(--navy); font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.2; letter-spacing: -.025em; }
+    .section-intro { margin: 14px 0 0; color: var(--muted); font-size: 1.04rem; }
+    .about-card { max-width: 850px; padding: clamp(24px, 5vw, 44px); border: 1px solid var(--line); border-radius: var(--radius); background: white; box-shadow: 0 14px 40px rgb(12 68 102 / 6%); }
+    .about-card p { margin: 0; }
+    .edit-note { color: var(--muted); font-style: italic; }
+
+    .content-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .content-card { min-height: 190px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+    .content-card .number { display: inline-grid; width: 38px; height: 38px; place-items: center; margin-bottom: 18px; border-radius: 12px; color: var(--blue-dark); background: var(--sky); font-weight: 700; }
+    h3 { margin: 0 0 9px; color: var(--navy); font-size: 1.2rem; }
+    .content-card p { margin: 0; color: var(--muted); }
+
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(25px, 5vw, 44px); border-radius: var(--radius); color: white; background: var(--navy); }
+    .contact-panel h2 { color: white; }
+    .contact-panel p { max-width: 600px; margin: 12px 0 0; color: #d2e7f5; }
+    .contact-panel .button { flex: 0 0 auto; }
+    footer { padding-block: 24px; color: var(--muted); background: #f5f9fc; font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+    footer p { margin: 0; }
+
+    @media (max-width: 700px) {
+      .header-inner { align-items: flex-start; flex-direction: column; padding-block: 17px; }
+      .nav { width: 100%; gap: 18px; overflow-x: auto; padding: 2px 0 4px; }
+      .nav a { white-space: nowrap; }
+      .hero-inner { min-height: 360px; }
+      .section { padding-block: 56px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .contact-panel, .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" aria-label="Fundación Nacional por el Turismo Social, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 16.5 9.2 6l3.2 5.2 2.1-3.1L21 18H4.4L3 16.5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="17.5" cy="5.5" r="1.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">Fundación Nacional por el Turismo Social</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#quienes-somos">¿Quiénes somos?</a>
+        <a href="#informacion">Información</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Funaturven</p>
+        <h1>Fundación Nacional por el Turismo Social</h1>
+        <p class="hero-copy">Un espacio para conocer la fundación y sus iniciativas.</p>
+        <a class="button" href="#quienes-somos">Conócenos</a>
+      </div>
+    </section>
+
+    <section class="section" id="quienes-somos">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Nuestra fundación</p>
+          <h2>¿Quiénes somos?</h2>
+          <p class="section-intro">Fundación Nacional por el Turismo Social</p>
+        </div>
+        <div class="about-card">
+          <p class="edit-note">Agrega aquí la descripción institucional de la fundación. El texto de la página original no estaba disponible en el material recibido.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="informacion">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Conoce más</p>
+          <h2>Información</h2>
+          <p class="section-intro">Añade aquí los contenidos que quieras compartir sobre la fundación.</p>
+        </div>
+        <div class="content-grid">
+          <article class="content-card">
+            <span class="number" aria-hidden="true">01</span>
+            <h3>Programas e iniciativas</h3>
+            <p class="edit-note">Reemplaza este texto con información de programas, actividades o servicios.</p>
+          </article>
+          <article class="content-card">
+            <span class="number" aria-hidden="true">02</span>
+            <h3>Novedades</h3>
+            <p class="edit-note">Publica aquí anuncios, noticias o próximos eventos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">Estamos para escucharte</p>
+            <h2>Contacto</h2>
+            <p class="edit-note">Agrega aquí los canales oficiales de contacto de la fundación.</p>
+          </div>
+          <a class="button" href="#inicio">Volver al inicio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Fundación Nacional por el Turismo Social</p>
+      <p>© <span id="year">2026</span> Funaturven</p>
+    </div>
+  </footer>
+</body>
+</html>
